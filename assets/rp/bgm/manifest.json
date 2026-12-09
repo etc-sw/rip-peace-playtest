@@ -1,0 +1,16 @@
+{
+  "tracks": {
+    "sanctuary": {
+      "file": "sanctuary.ogg",
+      "bpm": 98
+    },
+    "fever": {
+      "file": "fever.ogg",
+      "bpm": 150
+    },
+    "ending": {
+      "file": "ending.ogg",
+      "bpm": 94
+    }
+  }
+}

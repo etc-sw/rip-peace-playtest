@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>RIP &amp; PEACE — Pocket Slot</title>
+    <style>
+      @font-face {
+        font-family: 'Barlow Condensed';
+        src: url('fonts/BarlowCondensed-Bold.woff2') format('woff2');
+        font-weight: 700;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: 'Barlow Condensed';
+        src: url('fonts/BarlowCondensed-ExtraBold.woff2') format('woff2');
+        font-weight: 800;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: 'Barlow Condensed';
+        src: url('fonts/BarlowCondensed-Black.woff2') format('woff2');
+        font-weight: 900;
+        font-style: normal;
+        font-display: block;
+      }
+      @font-face {
+        font-family: 'Freesentation';
+        src: url('fonts/Freesentation-9Black.woff2') format('woff2');
+        font-weight: 700 900;
+        font-style: normal;
+        font-display: block;
+      }
+      :root {
+        --ink: #17161c;
+        --ink-deep: #0f0e13;
+        --chassis: #24232c;
+        --chassis-mid: #312d3c;
+        --chassis-trim: #5e5568;
+        --paper: #efe7dc;
+        --paper-aged: #dcd1c2;
+        --mint: #b8d5cf;
+        --lavender: #9382ab;
+        --ochre: #d9b668;
+        --gold: #ecc884;
+        --berry: #c96a79;
+        --lcd-bg: #171a19;
+      }
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #000000;
+        color: var(--paper);
+        overflow: hidden;
+        font-family: 'Barlow Condensed', 'Freesentation', 'Pretendard', 'Malgun Gothic', 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
+        user-select: none;
+        -webkit-user-select: none;
+      }
+      #app-shell {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+      body.pocket-widget #app-shell {
+        padding:
+          max(8px, env(safe-area-inset-top))
+          max(8px, env(safe-area-inset-right))
+          max(8px, env(safe-area-inset-bottom))
+          max(8px, env(safe-area-inset-left));
+      }
+      #pc-workspace {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #pc-left,
+      #pc-enemy-rig {
+        display: none;
+      }
+      #pc-right {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        max-height: 100%;
+      }
+      #shell-frame {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      canvas {
+        display: block;
+        image-rendering: pixelated;
+        image-rendering: crisp-edges;
+        touch-action: none;
+      }
+      .pocket-controls {
+        display: none;
+      }
+      @media (max-width: 1099px) {
+        #pocket-restore-btn { display: none; }
+      }
+
+      /* ===== UNIFIED 3-FORM-FACTOR CANVAS STAGE (MODE 1 MOBILE / MODE 2 OPEN-SKY / MODE 3 NANO) ===== */
+      #pc-left,
+      #pc-enemy-rig,
+      .pocket-controls {
+        display: none !important;
+      }
+      #pc-workspace,
+      #pc-right {
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        max-width: 100%;
+        max-height: 100%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+        padding: 0;
+      }
+      #shell-frame {
+        position: relative;
+        min-width: 0;
+        min-height: 0;
+        max-width: 100%;
+        max-height: 100%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+      body.pocket-widget #pc-workspace {
+        pointer-events: none;
+      }
+      body.pocket-widget #shell-frame {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 35;
+        pointer-events: auto;
+        filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.58));
+      }
+      #title-toast {
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 45;
+        pointer-events: none;
+        background: var(--paper);
+        color: var(--ink);
+        border: 2.5px solid var(--ink);
+        box-shadow: 3px 3px 0 var(--ink-deep);
+        padding: 4px 10px;
+        font-size: 12.5px;
+        font-weight: 900;
+        letter-spacing: 0.4px;
+        white-space: nowrap;
+      }
+      #title-toast[hidden] {
+        display: none !important;
+      }
+    </style>
+    <script type="module" crossorigin src="./assets/index-BtsaQbkl.js"></script>
+  </head>
+  <body>
+    <div id="app-shell">
+      <div class="pocket-controls">
+        <button id="pocket-scale-btn" type="button">2X M</button>
+        <button id="pocket-restore-btn" type="button">[F10] TACTICAL VIEW</button>
+      </div>
+      <main id="pc-workspace">
+        <section id="pc-left" aria-label="Tactical Hardware Workbench">
+          <header id="pc-topbar"></header>
+          <div id="pc-arena-shell">
+            <canvas id="pc-arena" aria-label="Combat Arena Viewport"></canvas>
+          </div>
+          <div id="pc-dossier"></div>
+          <div id="pc-lcd"></div>
+          <div id="pc-bottom-split">
+            <div id="pc-modbus" class="zine-panel"></div>
+            <div id="pc-paylines" class="zine-panel"></div>
+          </div>
+        </section>
+        <section id="pc-right" aria-label="Slot Cabinet Rig">
+          <div id="pc-enemy-rig"></div>
+          <div id="shell-frame">
+            <canvas id="game"></canvas>
+            <div id="title-toast" hidden role="status" aria-live="polite"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+  </body>
+</html>
